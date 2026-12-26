@@ -721,7 +721,7 @@
       }
     ];
 
-    // Alle 10 Fächer × 6 Jahrgangsstufen (5–10) = 60 LehrplanPLUS- & Schulbuch-Einträge (Cornelsen & Westermann Bayern)
+    // Alle 10 Fächer × 6 Jahrgangsstufen (5–10) = 60 LehrplanPLUS- & Schulbuch-Einträge (Cornelsen Bayern · Ethik LehrplanPLUS)
     const DATA = [
       // 1. Deutsch / DaZ
       {subject:"Deutsch / DaZ",grade:5,book:"Cornelsen · Doppel-Klick Bayern 5",lb:"LB 4 · Sprache und Sprachgebrauch",topic:"Wortarten & Rechtschreibung",comp:"Nomen, Verben und Adjektive sicher erkennen und Großschreibung anwenden.",q:"Welches Wort in „Das kleine Haus steht am Berg.“ ist ein Nomen?",a:"Haus, Berg",gloss:"Nomen = Namenwort (großgeschrieben) · Artikel = Begleiter (der/die/das)"},
@@ -732,20 +732,20 @@
       {subject:"Deutsch / DaZ",grade:10,book:"Cornelsen · Doppel-Klick Bayern 10M",lb:"LB 3 · Lesen & Textanalyse",topic:"Sprachliche Mittel",comp:"Sprachliche Mittel wie Metapher oder Vergleich erkennen und deuten.",q:"Was ist eine Metapher?",a:"Ein bildlicher Ausdruck ohne „wie“",gloss:"Metapher = Sprachbild ohne „wie“ (z. B. ein Meer aus Licht)"},
 
       // 2. Mathematik
-      {subject:"Mathematik",grade:5,book:"Westermann · Mathematik real 5",lb:"LB 1 · Zahlen und Operationen",topic:"Brüche & Bruchteile",comp:"Einfache Brüche erweitern, kürzen und addieren.",q:"Wie viel ist 1/2 + 1/4?",a:"3/4",gloss:"Bruch = Teil eines Ganzen · Nenner = unten (gleichnamig machen!)"},
-      {subject:"Mathematik",grade:6,book:"Westermann · Mathematik real 6",lb:"LB 2 · Größen und Prozent",topic:"Prozentrechnung",comp:"Einfache Prozentwerte im Kopf oder schriftlich berechnen.",q:"Wie viel sind 20 % von 150?",a:"30",gloss:"Prozent (%) = von Hundert · 10 % von 150 sind 15"},
-      {subject:"Mathematik",grade:7,book:"Westermann · Mathematik real 7",lb:"LB 3 · Geometrie",topic:"Flächeninhalt",comp:"Umfang und Flächeninhalt von Rechtecken berechnen.",q:"Wie groß ist die Fläche eines Rechtecks mit 6 cm Länge und 4 cm Breite?",a:"24 cm²",gloss:"Fläche Rechteck = Länge × Breite (A = a · b)"},
-      {subject:"Mathematik",grade:8,book:"Westermann · Mathematik real 8",lb:"LB 2 · Terme & Gleichungen",topic:"Lineare Gleichungen",comp:"Einfache Gleichungen durch Äquivalenzumformungen lösen.",q:"Löse die Gleichung: 3x + 5 = 20.",a:"x = 5",gloss:"Gleichung lösen = x auf einer Seite allein lassen (erst −5, dann ÷3)"},
-      {subject:"Mathematik",grade:9,book:"Westermann · Mathematik real 9",lb:"LB 3 · Funktionen",topic:"Lineare Funktionen",comp:"Funktionswerte mithilfe der Funktionsgleichung berechnen.",q:"Welchen Wert hat y = 2x + 1 bei x = 3?",a:"7",gloss:"x einsetzen = 2 · 3 + 1"},
-      {subject:"Mathematik",grade:10,book:"Westermann · Mathematik real 10M",lb:"LB 4 · Daten und Zufall",topic:"Wahrscheinlichkeit",comp:"Einfache Laplace-Wahrscheinlichkeiten bestimmen.",q:"Wie groß ist die Wahrscheinlichkeit für eine 6 bei einem fairen Würfel?",a:"1/6",gloss:"Wahrscheinlichkeit = günstige Ergebnisse geteilt durch alle Ergebnisse"},
+      {subject:"Mathematik",grade:5,book:"Cornelsen · Mathematik 5 (Bayern)",lb:"LB 1 · Zahlen und Operationen",topic:"Brüche & Bruchteile",comp:"Einfache Brüche erweitern, kürzen und addieren.",q:"Wie viel ist 1/2 + 1/4?",a:"3/4",gloss:"Bruch = Teil eines Ganzen · Nenner = unten (gleichnamig machen!)"},
+      {subject:"Mathematik",grade:6,book:"Cornelsen · Mathematik 6 (Bayern)",lb:"LB 2 · Größen und Prozent",topic:"Prozentrechnung",comp:"Einfache Prozentwerte im Kopf oder schriftlich berechnen.",q:"Wie viel sind 20 % von 150?",a:"30",gloss:"Prozent (%) = von Hundert · 10 % von 150 sind 15"},
+      {subject:"Mathematik",grade:7,book:"Cornelsen · Mathematik 7 (Bayern)",lb:"LB 3 · Geometrie",topic:"Flächeninhalt",comp:"Umfang und Flächeninhalt von Rechtecken berechnen.",q:"Wie groß ist die Fläche eines Rechtecks mit 6 cm Länge und 4 cm Breite?",a:"24 cm²",gloss:"Fläche Rechteck = Länge × Breite (A = a · b)"},
+      {subject:"Mathematik",grade:8,book:"Cornelsen · Mathematik 8 (Bayern)",lb:"LB 2 · Terme & Gleichungen",topic:"Lineare Gleichungen",comp:"Einfache Gleichungen durch Äquivalenzumformungen lösen.",q:"Löse die Gleichung: 3x + 5 = 20.",a:"x = 5",gloss:"Gleichung lösen = x auf einer Seite allein lassen (erst −5, dann ÷3)"},
+      {subject:"Mathematik",grade:9,book:"Cornelsen · Mathematik 9 (Bayern)",lb:"LB 3 · Funktionen",topic:"Lineare Funktionen",comp:"Funktionswerte mithilfe der Funktionsgleichung berechnen.",q:"Welchen Wert hat y = 2x + 1 bei x = 3?",a:"7",gloss:"x einsetzen = 2 · 3 + 1"},
+      {subject:"Mathematik",grade:10,book:"Cornelsen · Mathematik 10M (Bayern)",lb:"LB 4 · Daten und Zufall",topic:"Wahrscheinlichkeit",comp:"Einfache Laplace-Wahrscheinlichkeiten bestimmen.",q:"Wie groß ist die Wahrscheinlichkeit für eine 6 bei einem fairen Würfel?",a:"1/6",gloss:"Wahrscheinlichkeit = günstige Ergebnisse geteilt durch alle Ergebnisse"},
 
       // 3. GPG
-      {subject:"GPG",grade:5,book:"Westermann · Durchblick GPG 5",lb:"LB 1 · Orientierung im Raum",topic:"Himmelsrichtungen & Karte",comp:"Karten lesen und Himmelsrichtungen sicher benennen.",q:"Welche Himmelsrichtung liegt gegenüber von Osten?",a:"Westen",gloss:"Himmelsrichtungen: Norden (N), Osten (O), Süden (S), Westen (W)"},
-      {subject:"GPG",grade:6,book:"Westermann · Durchblick GPG 6",lb:"LB 2 · Zeit und Wandel",topic:"Mittelalter & Burg",comp:"Aufgaben und Lebensformen auf einer mittelalterlichen Burg beschreiben.",q:"Welche zwei Hauptaufgaben hatte eine mittelalterliche Burg?",a:"Schutz und Herrschaftssitz",gloss:"Burg = sicheres Gebäude aus Stein für Ritter/Adel"},
-      {subject:"GPG",grade:7,book:"Westermann · Durchblick GPG 7",lb:"LB 2 · Frühe Neuzeit",topic:"Buchdruck & Reformation",comp:"Folgen technischer Erfindungen für Gesellschaft und Wissen erklären.",q:"Was veränderte der Buchdruck nach Johannes Gutenberg?",a:"Schriften und Bücher konnten viel schneller und günstiger verbreitet werden.",gloss:"Buchdruck = Texte mechanisch vervielfältigen"},
-      {subject:"GPG",grade:8,book:"Westermann · Durchblick GPG 8",lb:"LB 3 · Arbeit & Wirtschaft im Wandel",topic:"Industrialisierung",comp:"Merkmale der Industrialisierung und ihre Folgen für Arbeitnehmer beschreiben.",q:"Was kennzeichnet die Industrialisierung?",a:"Maschinen und Fabriken veränderten die Arbeit und das Leben der Menschen.",gloss:"Industrialisierung = Übergang von Handarbeit zu Maschinen in Fabriken"},
-      {subject:"GPG",grade:9,book:"Westermann · Durchblick GPG 9",lb:"LB 4 · Politik und Demokratie",topic:"Gewaltenteilung",comp:"Prinzip der Gewaltenteilung im demokratischen Rechtsstaat erläutern.",q:"Was bedeutet Gewaltenteilung in einer Demokratie?",a:"Staatliche Macht wird auf verschiedene Organe (Gesetzgebung, Regierung, Gerichte) verteilt.",gloss:"Gewaltenteilung = Macht teilen, damit niemand allein bestimmt"},
-      {subject:"GPG",grade:10,book:"Westermann · Durchblick GPG 10M",lb:"LB 4 · Europa und die Welt",topic:"Europäische Union",comp:"Ziele und Aufgaben der Europäischen Union bewerten.",q:"Welche zentrale Aufgabe hat die Europäische Union (EU)?",a:"Frieden sichern und die Zusammenarbeit zwischen den Mitgliedstaaten fördern.",gloss:"EU = Zusammenschluss europäischer Länder"},
+      {subject:"GPG",grade:5,book:"Cornelsen · GPG 5 (Bayern)",lb:"LB 1 · Orientierung im Raum",topic:"Himmelsrichtungen & Karte",comp:"Karten lesen und Himmelsrichtungen sicher benennen.",q:"Welche Himmelsrichtung liegt gegenüber von Osten?",a:"Westen",gloss:"Himmelsrichtungen: Norden (N), Osten (O), Süden (S), Westen (W)"},
+      {subject:"GPG",grade:6,book:"Cornelsen · GPG 6 (Bayern)",lb:"LB 2 · Zeit und Wandel",topic:"Mittelalter & Burg",comp:"Aufgaben und Lebensformen auf einer mittelalterlichen Burg beschreiben.",q:"Welche zwei Hauptaufgaben hatte eine mittelalterliche Burg?",a:"Schutz und Herrschaftssitz",gloss:"Burg = sicheres Gebäude aus Stein für Ritter/Adel"},
+      {subject:"GPG",grade:7,book:"Cornelsen · GPG 7 (Bayern)",lb:"LB 2 · Frühe Neuzeit",topic:"Buchdruck & Reformation",comp:"Folgen technischer Erfindungen für Gesellschaft und Wissen erklären.",q:"Was veränderte der Buchdruck nach Johannes Gutenberg?",a:"Schriften und Bücher konnten viel schneller und günstiger verbreitet werden.",gloss:"Buchdruck = Texte mechanisch vervielfältigen"},
+      {subject:"GPG",grade:8,book:"Cornelsen · GPG 8 (Bayern)",lb:"LB 3 · Arbeit & Wirtschaft im Wandel",topic:"Industrialisierung",comp:"Merkmale der Industrialisierung und ihre Folgen für Arbeitnehmer beschreiben.",q:"Was kennzeichnet die Industrialisierung?",a:"Maschinen und Fabriken veränderten die Arbeit und das Leben der Menschen.",gloss:"Industrialisierung = Übergang von Handarbeit zu Maschinen in Fabriken"},
+      {subject:"GPG",grade:9,book:"Cornelsen · GPG 9 (Bayern)",lb:"LB 4 · Politik und Demokratie",topic:"Gewaltenteilung",comp:"Prinzip der Gewaltenteilung im demokratischen Rechtsstaat erläutern.",q:"Was bedeutet Gewaltenteilung in einer Demokratie?",a:"Staatliche Macht wird auf verschiedene Organe (Gesetzgebung, Regierung, Gerichte) verteilt.",gloss:"Gewaltenteilung = Macht teilen, damit niemand allein bestimmt"},
+      {subject:"GPG",grade:10,book:"Cornelsen · GPG 10M (Bayern)",lb:"LB 4 · Europa und die Welt",topic:"Europäische Union",comp:"Ziele und Aufgaben der Europäischen Union bewerten.",q:"Welche zentrale Aufgabe hat die Europäische Union (EU)?",a:"Frieden sichern und die Zusammenarbeit zwischen den Mitgliedstaaten fördern.",gloss:"EU = Zusammenschluss europäischer Länder"},
 
       // 4. Natur und Technik
       {subject:"Natur und Technik",grade:5,book:"Cornelsen · Natur und Technik 5",lb:"LB 1 · Lebewesen",topic:"Pflanzen & Fotosynthese",comp:"Grundbedürfnisse von Pflanzen für ihr Wachstum benennen.",q:"Was brauchen grüne Pflanzen für die Fotosynthese?",a:"Licht, Wasser und Kohlenstoffdioxid",gloss:"Fotosynthese = Pflanzen stellen mit Licht eigene Nahrung her"},
@@ -796,12 +796,12 @@
       {subject:"Kunst",grade:10,book:"Cornelsen · Bildende Kunst 10M",lb:"LB 4 · Visuelle Kommunikation",topic:"Bildsprache & Medien",comp:"Wirkung von Bildern in Werbung und Medien analysieren.",q:"Was versteht man unter visueller Kommunikation?",a:"Informationen oder Botschaften mithilfe von Bildern, Farben und Gestaltung vermitteln.",gloss:"visuell = über das Sehen"},
 
       // 10. Musik
-      {subject:"Musik",grade:5,book:"Westermann · Musikland 5",lb:"LB 1 · Rhythmus",topic:"Taktarten (4/4-Takt)",comp:"Grundschlag und einfache Taktarten sicher bestimmen.",q:"Wie viele Viertelschläge hat ein 4/4-Takt?",a:"Vier",gloss:"Takt = regelmäßige Gruppierung von Schlägen"},
-      {subject:"Musik",grade:6,book:"Westermann · Musikland 6",lb:"LB 1 · Notenwerte",topic:"Halbe Note",comp:"Grundlegende Notenwerte erkennen und klatschen.",q:"Wie lange dauert eine halbe Note im 4/4-Takt?",a:"Zwei Viertelschläge",gloss:"ganze Note = 4 · halbe Note = 2 · Viertelnote = 1"},
-      {subject:"Musik",grade:7,book:"Westermann · Musikland 7",lb:"LB 2 · Instrumentenkunde",topic:"Instrumentengruppen",comp:"Orchesterinstrumente nach Spielweise einordnen.",q:"Zu welcher Instrumentengruppe gehört die Geige (Violine)?",a:"Streichinstrumente",gloss:"Streichinstrument = Saiten werden mit einem Bogen gestrichen"},
-      {subject:"Musik",grade:8,book:"Westermann · Musikland 8",lb:"LB 3 · Musikformen",topic:"Liedaufbau & Refrain",comp:"Wichtige Formteile in Pop- und Rockmusik erkennen.",q:"Was ist ein Refrain in einem Lied?",a:"Ein wiederkehrender Liedteil mit meist gleichem Text und gleicher Melodie.",gloss:"Refrain (Chorus) = der Teil, den man oft sofort mitsingen kann"},
-      {subject:"Musik",grade:9,book:"Westermann · Musikland 9",lb:"LB 3 · Musikgeschichte",topic:"Barockmusik",comp:"Historische Epochen zeitlich und klanglich einordnen.",q:"In welchem Zeitraum entstand ungefähr die Barockmusik?",a:"Etwa 1600 bis 1750",gloss:"Barock = Epoche z. B. von J. S. Bach und A. Vivaldi"},
-      {subject:"Musik",grade:10,book:"Westermann · Musikland 10M",lb:"LB 4 · Musikanalyse",topic:"Dynamik",comp:"Fachbegriffe zur Beschreibung von Musik gezielt anwenden.",q:"Was beschreibt die Dynamik in einem Musikstück?",a:"Die Lautstärke und ihre Veränderungen (z. B. laut, leise, lauter werden).",gloss:"Dynamik = piano (leise) · forte (laut)"}
+      {subject:"Musik",grade:5,book:"Cornelsen · Musik 5 (Bayern)",lb:"LB 1 · Rhythmus",topic:"Taktarten (4/4-Takt)",comp:"Grundschlag und einfache Taktarten sicher bestimmen.",q:"Wie viele Viertelschläge hat ein 4/4-Takt?",a:"Vier",gloss:"Takt = regelmäßige Gruppierung von Schlägen"},
+      {subject:"Musik",grade:6,book:"Cornelsen · Musik 6 (Bayern)",lb:"LB 1 · Notenwerte",topic:"Halbe Note",comp:"Grundlegende Notenwerte erkennen und klatschen.",q:"Wie lange dauert eine halbe Note im 4/4-Takt?",a:"Zwei Viertelschläge",gloss:"ganze Note = 4 · halbe Note = 2 · Viertelnote = 1"},
+      {subject:"Musik",grade:7,book:"Cornelsen · Musik 7 (Bayern)",lb:"LB 2 · Instrumentenkunde",topic:"Instrumentengruppen",comp:"Orchesterinstrumente nach Spielweise einordnen.",q:"Zu welcher Instrumentengruppe gehört die Geige (Violine)?",a:"Streichinstrumente",gloss:"Streichinstrument = Saiten werden mit einem Bogen gestrichen"},
+      {subject:"Musik",grade:8,book:"Cornelsen · Musik 8 (Bayern)",lb:"LB 3 · Musikformen",topic:"Liedaufbau & Refrain",comp:"Wichtige Formteile in Pop- und Rockmusik erkennen.",q:"Was ist ein Refrain in einem Lied?",a:"Ein wiederkehrender Liedteil mit meist gleichem Text und gleicher Melodie.",gloss:"Refrain (Chorus) = der Teil, den man oft sofort mitsingen kann"},
+      {subject:"Musik",grade:9,book:"Cornelsen · Musik 9 (Bayern)",lb:"LB 3 · Musikgeschichte",topic:"Barockmusik",comp:"Historische Epochen zeitlich und klanglich einordnen.",q:"In welchem Zeitraum entstand ungefähr die Barockmusik?",a:"Etwa 1600 bis 1750",gloss:"Barock = Epoche z. B. von J. S. Bach und A. Vivaldi"},
+      {subject:"Musik",grade:10,book:"Cornelsen · Musik 10M (Bayern)",lb:"LB 4 · Musikanalyse",topic:"Dynamik",comp:"Fachbegriffe zur Beschreibung von Musik gezielt anwenden.",q:"Was beschreibt die Dynamik in einem Musikstück?",a:"Die Lautstärke und ihre Veränderungen (z. B. laut, leise, lauter werden).",gloss:"Dynamik = piano (leise) · forte (laut)"}
     ];
 
     const $ = id => document.getElementById(id);
@@ -875,7 +875,15 @@
         }
       });
       $("vcChapter").addEventListener("change", populateVcTopics);
-      $("vcTopic").addEventListener("change", populateVcTopics);
+      $("vcTopic").addEventListener("change", () => {
+        const course = VERIFIED_COURSES.find(c => c.id === $("vcCourse").value) || VERIFIED_COURSES[0];
+        const chapter = course && course.chapters ? (course.chapters.find(ch => ch.id === $("vcChapter").value) || course.chapters[0]) : null;
+        const topic = $("vcTopic").value || (chapter && chapter.topics ? chapter.topics[0] : "");
+        const gradeLabel = course && course.grade ? `Klasse ${course.grade}` : (course && course.level ? `Niveau ${course.level}` : "");
+        if (course && chapter) {
+          $("vcInfo").textContent = `Ausgewählt: ${course.label} · ${chapter.title} · Thema: ${topic} (${gradeLabel})`;
+        }
+      });
       populateVcChapters();
     }
     initVerifiedCourses();
@@ -974,7 +982,33 @@
     $("start").addEventListener("click", () => {
       const subj = $("subject").value;
       const gr = parseInt($("grade").value, 10);
-      const entry = DATA.find(x => x.subject === subj && x.grade === gr) || DATA[0];
+      const baseEntry = DATA.find(x => x.subject === subj && x.grade === gr) || DATA[0];
+      const course = typeof VERIFIED_COURSES !== "undefined"
+        ? (VERIFIED_COURSES.find(c => c.id === $("vcCourse").value) || null)
+        : null;
+      const chapter = course && course.chapters
+        ? (course.chapters.find(ch => ch.id === $("vcChapter").value) || course.chapters[0])
+        : null;
+      const selectedTopic = $("vcTopic") && $("vcTopic").value ? $("vcTopic").value : null;
+
+      let entry = Object.assign({}, baseEntry);
+      if (course && chapter) {
+        const bookTitle = course.subject === "Ethik"
+          ? (baseEntry ? baseEntry.book : "LehrplanPLUS Bayern · Ethik")
+          : `Cornelsen · ${course.label.replace(/^\d+\.\s*/, "")}`;
+        const topicName = selectedTopic || (chapter.topics && chapter.topics[0]) || entry.topic;
+        entry = {
+          subject: subj,
+          grade: typeof course.grade === "number" ? course.grade : gr,
+          book: bookTitle,
+          lb: chapter.title,
+          topic: topicName,
+          comp: `Thema „${topicName}“ im Rahmen von ${chapter.title} (LehrplanPLUS Bayern) erschließen und anwenden.`,
+          q: `Erkläre das Thema „${topicName}“ (${chapter.title}) in eigenen Worten und nenne ein wichtiges Merkmal.`,
+          a: `${topicName} gehört zu ${chapter.title} und lässt sich durch zentrale Merkmale sowie ein konkretes Beispiel erklären.`,
+          gloss: `${topicName} = Kernbegriff aus ${chapter.title} (${course.label})`
+        };
+      }
       if (!entry) return;
       state = {
         level: parseInt($("level").value, 10) || 0,
