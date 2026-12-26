@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>LernKompass KI 2.0 – LehrplanPLUS Bayern</title>
+  <style>
+    :root {
+      --bg: #eef3f8; --surface: #ffffff; --surface-soft: #f5f8fc;
+      --ink: #162c46; --muted: #4f647d; --primary: #14539a;
+      --primary-dark: #0e3d73; --accent: #1e7f84; --ok: #1b7347;
+      --border: #d2deeb; --radius: 14px; --shadow: 0 2px 10px rgba(14, 61, 115, 0.07);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+    header { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: #fff; padding: 16px 18px; position: sticky; top: 0; z-index: 30; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 14px; }
+    .brand { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    header h1 { margin: 0; font-size: 1.25rem; }
+    header p { margin: 3px 0 0; font-size: 0.88rem; opacity: 0.92; }
+    .badge { background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28); padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
+    nav.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 14px; }
+    .tab-btn { flex: 1 1 140px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); padding: 11px 14px; border-radius: 12px; font-weight: 650; cursor: pointer; }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; margin-bottom: 14px; box-shadow: var(--shadow); }
+    .card h2 { margin: 0 0 6px; font-size: 1.15rem; color: var(--primary-dark); }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; margin-top: 10px; }
+    label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; }
+    select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font: inherit; font-size: 0.95rem; color: var(--ink); background: #fff; }
+    textarea { min-height: 115px; resize: vertical; }
+    .goal-box { background: linear-gradient(to right, #f0f6fd, #f7fbff); border-left: 4px solid var(--primary); border-radius: 10px; padding: 13px 15px; margin-top: 14px; }
+    .lang-banner { background: #eef7f7; border-left: 4px solid var(--accent); border-radius: 10px; padding: 11px 14px; margin-top: 10px; font-size: 0.92rem; }
+    .trans-box { background: #fffdf5; border: 1px solid #ead89b; border-radius: 10px; padding: 10px 12px; margin-top: 10px; font-size: 0.92rem; display: none; }
+    .trans-box.visible { display: block; }
+    .question-card { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 12px; padding: 15px; margin-top: 12px; }
+    .q-meta { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 700; color: var(--muted); margin-bottom: 8px; gap: 8px; flex-wrap: wrap; }
+    .q-text { font-size: 1.03rem; font-weight: 600; margin: 4px 0 12px; }
+    .answer-box { background: #fff; border: 1px dashed var(--ok); border-radius: 10px; padding: 10px 12px; margin-top: 10px; color: var(--ok); font-weight: 600; display: none; }
+    .answer-box.visible { display: block; }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; align-items: center; }
+    .btn { border: 0; background: var(--primary); color: #fff; padding: 10px 14px; border-radius: 10px; font-weight: 650; cursor: pointer; }
+    .btn.secondary { background: #fff; color: var(--ink); border: 1px solid var(--border); }
+    .btn.accent { background: var(--accent); color: #fff; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .chip { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 999px; padding: 7px 12px; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+    .table-wrap { width: 100%; overflow-x: auto; margin-top: 10px; }
+    table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; }
+    th { background: var(--surface-soft); color: var(--primary-dark); }
+    details { border: 1px solid var(--border); border-radius: 12px; background: var(--surface-soft); padding: 12px 14px; margin-top: 12px; }
+    summary { font-weight: 700; cursor: pointer; color: var(--primary-dark); }
+    .status { font-size: 0.84rem; color: var(--ok); font-weight: 600; }
+    footer { text-align: center; color: var(--muted); font-size: 0.82rem; padding: 18px 12px 32px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap brand">
+      <div>
+        <h1>LernKompass KI 2.0</h1>
+        <p>Mittelschule Bayern · LehrplanPLUS · Mehrsprachiges DaZ &amp; AFB I–III</p>
+      </div>
+      <span class="badge">Jgst. 5–10M</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="tabs">
+      <button type="button" class="tab-btn active" data-tab="lernen">Lernen &amp; DaZ</button>
+      <button type="button" class="tab-btn" data-tab="projekte">Projekte &amp; Reflexion</button>
+      <button type="button" class="tab-btn" data-tab="lehrkraefte">Lehrkräfte</button>
+    </nav>
+
+    <section id="lernen" class="panel active">
+      <div class="card">
+        <h2>Lernstation – Themen, Lernziele &amp; Fragenpool</h2>
+        <div class="grid">
+          <div><label for="fachSel">Fach</label><select id="fachSel"></select></div>
+          <div><label for="klasseSel">Jahrgangsstufe</label><select id="klasseSel"></select></div>
+          <div><label for="bereichSel">Lernbereich / Kapitel</label><select id="bereichSel"></select></div>
+          <div><label for="themaSel">Einzelthema</label><select id="themaSel"></select></div>
+          <div>
+            <label for="niveauSel">Anforderungsniveau</label>
+            <select id="niveauSel">
+              <option value="A1/A2">DaZ Basis (A1/A2)</option>
+              <option value="B1" selected>Regelklasse / B1</option>
+              <option value="M-Zug">Vertiefung / M-Zug</option>
+            </select>
+          </div>
+          <div>
+            <label for="spracheSel">Erstsprache / Übersetzung</label>
+            <select id="spracheSel">
+              <option value="de" selected>Deutsch</option>
+              <option value="ro">Rumänisch (Română)</option>
+              <option value="fa">Dari / Persisch (دری / فارسی – Afghanistan)</option>
+              <option value="ps">Paschtu (پښتو – Afghanistan)</option>
+              <option value="ru">Russisch (Русский)</option>
+              <option value="bg">Bulgarisch (Български)</option>
+              <option value="tr">Türkisch (Türkçe)</option>
+              <option value="uk">Ukrainisch (Українська)</option>
+              <option value="ar">Arabisch (العربية)</option>
+              <option value="en">Englisch (English)</option>
+              <option value="it">Italienisch (Italiano)</option>
+              <option value="pl">Polnisch (Polski)</option>
+              <option value="sr">Bosnisch/Kroatisch/Serbisch</option>
+              <option value="fr">Französisch (Français)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="lernzielBox" class="goal-box"></div>
+        <div id="langBox" class="lang-banner"></div>
+
+        <div class="question-card">
+          <div class="q-meta">
+            <span id="qCounter">Frage 1 / 1</span>
+            <span id="qTag">AFB</span>
+          </div>
+          <div class="q-text" id="qText">Bitte Thema wählen…</div>
+          <div class="btn-row">
+            <button type="button" class="btn secondary" id="btnPrev">← Vorherige</button>
+            <button type="button" class="btn accent" id="btnToggleAns">Lösung anzeigen</button>
+            <button type="button" class="btn secondary" id="btnTranslate">Übersetzen</button>
+            <button type="button" class="btn" id="btnNext">Nächste →</button>
+          </div>
+          <div class="answer-box" id="ansBox"></div>
+          <div class="trans-box" id="transBox"></div>
+        </div>
+
+        <div style="margin-top:16px;">
+          <label for="lernNotiz">Eigenes Arbeitsheft</label>
+          <textarea id="lernNotiz" placeholder="Antworten, Fachbegriffe oder Übersetzungen notieren..."></textarea>
+          <div class="btn-row">
+            <button type="button" class="btn secondary" id="btnExport">CSV exportieren</button>
+            <button type="button" class="btn secondary" onclick="window.print()">Drucken / PDF</button>
+            <span class="status" id="saveStatus"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projekte" class="panel">
+      <div class="card">
+        <h2>Projekte, Präsentation &amp; Reflexion</h2>
+        <div class="chips" id="projChips">
+          <button type="button" class="chip" data-text="Leitfrage: ">+ Leitfrage</button>
+          <button type="button" class="chip" data-text="Rollen (Recherche, Gestaltung, Moderation, Technik): ">+ Rollen</button>
+          <button type="button" class="chip" data-text="Zwei Sterne (gut gelungen): ">+ Stärke</button>
+          <button type="button" class="chip" data-text="Ein Wunsch (nächster Schritt): ">+ Ziel</button>
+        </div>
+        <label for="projektNotiz" style="margin-top:12px;">Projektprotokoll &amp; Reflexion</label>
+        <textarea id="projektNotiz"></textarea>
+        <div class="btn-row"><button type="button" class="btn accent" id="btnClearProj">Leeren</button></div>
+        <details open>
+          <summary>Phasenplan &amp; DaZ-Stützen</summary>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Phase</th><th>Dauer</th><th>Schüleraktivität</th><th>Lehrkraft / DaZ</th></tr></thead>
+              <tbody>
+                <tr><td>Einstieg</td><td>10–15 Min.</td><td>Leitfrage &amp; Vorwissen</td><td>Bildimpuls, Wortspeicher</td></tr>
+                <tr><td>Planung</td><td>15 Min.</td><td>Gruppen &amp; Rollen</td><td>Checkliste, Satzstarter</td></tr>
+                <tr><td>Erarbeitung</td><td>2–3 Std.</td><td>Recherchieren &amp; Sichern</td><td>Mehrsprachige Hilfen</td></tr>
+                <tr><td>Reflexion</td><td>10 Min.</td><td>Feedback &amp; Ausblick</td><td>2 Sterne, 1 Wunsch</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="lehrkraefte" class="panel">
+      <div class="card">
+        <h2>Lehrkräfte – AFB I–III &amp; Kurzplanung</h2>
+        <details open>
+          <summary>Aktuelles Thema – Alle Fragen &amp; Musterlösungen</summary>
+          <div id="lehrerPreview" class="goal-box" style="margin-top:8px;"></div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>LernKompass KI 2.0 · LehrplanPLUS Bayern</footer>
+
+  <script src="lehrplan_daten.js"></script>
+  <script>
+    const LANG_META = {
+      de: { label: "Deutsch", hint: "Lies das Lernziel genau und markiere die Operatoren." },
+      ro: { label: "Rumänisch (Română)", hint: "Citește obiectivul și marchează verbele-cheie (ex. explică, compară)." },
+      fa: { label: "Dari / Persisch (Afghanistan)", hint: "هدف را با دقت بخوان و فعل‌های کلیدی را علامت بزن." },
+      ps: { label: "Paschtu (Afghanistan)", hint: "موخه په دقت ولولئ او مهمې کړنې په نښه کړئ." },
+      ru: { label: "Russisch (Русский)", hint: "Внимательно прочитай цель урока и выдели ключевые глаголы." },
+      bg: { label: "Bulgarisch (Български)", hint: "Прочети целта внимателно и маркирай ключовите действия." },
+      tr: { label: "Türkisch (Türkçe)", hint: "Hedefi dikkatle oku ve anahtar fiilleri işaretle." },
+      uk: { label: "Ukrainisch (Українська)", hint: "Уважно прочитай мету та підкресли ключові слова." },
+      ar: { label: "Arabisch (العربية)", hint: "اقرأ الهدف بعناية وحدد الأفعال الأساسية." },
+      en: { label: "Englisch (English)", hint: "Read the goal carefully and highlight the key action verbs." },
+      it: { label: "Italienisch (Italiano)", hint: "Leggi l'obiettivo e sottolinea i verbi chiave." },
+      pl: { label: "Polnisch (Polski)", hint: "Przeczytaj uważnie cel i zaznacz czasowniki." },
+      sr: { label: "Bosnisch/Kroatisch/Serbisch", hint: "Pažljivo pročitaj cilj i označi ključne glagole." },
+      fr: { label: "Französisch (Français)", hint: "Lis l'objectif et repère les verbes d'action." }
+    };
+
+    const DATA = window.LEHRPLAN_DATEN || {};
+    const fachSel = document.getElementById("fachSel");
+    const klasseSel = document.getElementById("klasseSel");
+    const bereichSel = document.getElementById("bereichSel");
+    const themaSel = document.getElementById("themaSel");
+    const spracheSel = document.getElementById("spracheSel");
+    const lernzielBox = document.getElementById("lernzielBox");
+    const langBox = document.getElementById("langBox");
+    const qCounter = document.getElementById("qCounter");
+    const qTag = document.getElementById("qTag");
+    const qText = document.getElementById("qText");
+    const ansBox = document.getElementById("ansBox");
+    const transBox = document.getElementById("transBox");
+    const btnPrev = document.getElementById("btnPrev");
+    const btnNext = document.getElementById("btnNext");
+    const btnToggleAns = document.getElementById("btnToggleAns");
+    const btnTranslate = document.getElementById("btnTranslate");
+    const lernNotiz = document.getElementById("lernNotiz");
+    const projektNotiz = document.getElementById("projektNotiz");
+    const saveStatus = document.getElementById("saveStatus");
+    const lehrerPreview = document.getElementById("lehrerPreview");
+
+    let currentFragen = [];
+    let qIndex = 0;
+
+    function fillSelect(el, items) { el.innerHTML = items.map(v => `<option value="${v}">${v}</option>`).join(""); }
+
+    function initApp() {
+      const faecher = Object.keys(DATA);
+      if (!faecher.length) return;
+      fillSelect(fachSel, faecher);
+      updateKlassen();
+    }
+    function updateKlassen() { fillSelect(klasseSel, Object.keys(DATA[fachSel.value] || {})); updateBereiche(); }
+    function updateBereiche() {
+      const list = (DATA[fachSel.value] && DATA[fachSel.value][klasseSel.value]) || [];
+      bereichSel.innerHTML = list.map((b, i) => `<option value="${i}">${b.bereich}</option>`).join("");
+      updateThemen();
+    }
+    function updateThemen() {
+      const list = (DATA[fachSel.value] && DATA[fachSel.value][klasseSel.value]) || [];
+      const b = list[Number(bereichSel.value)] || { themen: [] };
+      themaSel.innerHTML = b.themen.map((t, i) => `<option value="${i}">${t.name}</option>`).join("");
+      qIndex = 0;
+      renderThema();
+    }
+
+    function ensureFragen(thema) {
+      const base = Array.isArray(thema.fragen) ? [...thema.fragen] : [];
+      if (base.length < 3) {
+        base.push({ afb: "AFB II", q: `Erkläre „${thema.name}“ mit einem eigenen Beispiel.`, a: thema.ziel });
+        base.push({ afb: "AFB III", q: `Beurteile die Bedeutung von „${thema.name}“ im Alltag.`, a: "Begründung mit Bezug auf das Lernziel." });
+      }
+      return base;
+    }
+
+    function renderThema() {
+      const list = (DATA[fachSel.value] && DATA[fachSel.value][klasseSel.value]) || [];
+      const b = list[Number(bereichSel.value)];
+      if (!b) return;
+      const thema = b.themen[Number(themaSel.value)] || b.themen[0];
+      if (!thema) return;
+      const meta = LANG_META[spracheSel.value] || LANG_META.de;
+
+      lernzielBox.innerHTML = `<div><strong>${fachSel.value} · Klasse ${klasseSel.value} · ${b.bereich}</strong></div><div><strong>Thema:</strong> ${thema.name}</div><div><strong>Lernziel:</strong> Die SuS können … ${thema.ziel}</div>`;
+      langBox.innerHTML = `<strong>${meta.label}:</strong> ${meta.hint}`;
+
+      currentFragen = ensureFragen(thema);
+      renderQuestion();
+
+      lehrerPreview.innerHTML = `<strong>${fachSel.value} · Klasse ${klasseSel.value} · ${thema.name}</strong><ol style="margin:8px 0 0;padding-left:18px;">${currentFragen.map(f => `<li><strong>[${f.afb || "AFB"}] ${f.q}</strong><br><span class="muted">${f.a}</span></li>`).join("")}</ol>`;
+    }
+
+    function renderQuestion() {
+      const f = currentFragen[qIndex];
+      if (!f) return;
+      qCounter.textContent = `Frage ${qIndex + 1} / ${currentFragen.length}`;
+      qTag.textContent = f.afb || "LehrplanPLUS";
+      qText.textContent = f.q;
+      ansBox.textContent = `Lösung: ${f.a}`;
+      ansBox.classList.remove("visible");
+      transBox.classList.remove("visible");
+      transBox.textContent = "";
+      btnToggleAns.textContent = "Lösung anzeigen";
+      btnPrev.disabled = qIndex === 0;
+      btnNext.disabled = qIndex >= currentFragen.length - 1;
+    }
+
+    async function translateText(text, targetLang) {
+      if (targetLang === "de") return text;
+      const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=de|${encodeURIComponent(targetLang)}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("Netzwerkfehler");
+      const data = await res.json();
+      return (data && data.responseData && data.responseData.translatedText) || "";
+    }
+
+    btnTranslate.addEventListener("click", async () => {
+      const lang = spracheSel.value;
+      const f = currentFragen[qIndex];
+      if (!f) return;
+      if (lang === "de") {
+        transBox.textContent = "Bereits auf Deutsch eingestellt.";
+        transBox.classList.add("visible");
+        return;
+      }
+      transBox.textContent = "Übersetzung wird geladen…";
+      transBox.classList.add("visible");
+      try {
+        const qTrans = await translateText(f.q, lang);
+        const aTrans = await translateText(f.a, lang);
+        transBox.innerHTML = `<strong>Übersetzung (${LANG_META[lang].label}):</strong><br>Frage: ${qTrans}<br>Lösung: ${aTrans}`;
+      } catch (_) {
+        transBox.innerHTML = "<strong>Hinweis:</strong> Online-Übersetzung gerade nicht erreichbar. Bitte nutze die Sprachhilfe oben oder ein Wörterbuch.";
+      }
+    });
+
+    fachSel.addEventListener("change", updateKlassen);
+    klasseSel.addEventListener("change", updateBereiche);
+    bereichSel.addEventListener("change", updateThemen);
+    themaSel.addEventListener("change", () => { qIndex = 0; renderThema(); });
+    spracheSel.addEventListener("change", renderThema);
+    btnPrev.addEventListener("click", () => { if (qIndex > 0) { qIndex--; renderQuestion(); } });
+    btnNext.addEventListener("click", () => { if (qIndex < currentFragen.length - 1) { qIndex++; renderQuestion(); } });
+    btnToggleAns.addEventListener("click", () => {
+      const open = ansBox.classList.toggle("visible");
+      btnToggleAns.textContent = open ? "Lösung verbergen" : "Lösung anzeigen";
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    document.querySelectorAll("#projChips .chip").forEach(c => {
+      c.addEventListener("click", () => {
+        projektNotiz.value += (projektNotiz.value ? "\n" : "") + c.dataset.text;
+        saveState();
+      });
+    });
+    document.getElementById("btnClearProj").addEventListener("click", () => { projektNotiz.value = ""; saveState(); });
+
+    const STORE_KEY = "lernkompass_pro_v3";
+    function saveState() {
+      localStorage.setItem(STORE_KEY, JSON.stringify({ lernNotiz: lernNotiz.value, projektNotiz: projektNotiz.value }));
+      saveStatus.textContent = "Gespeichert";
+      setTimeout(() => saveStatus.textContent = "", 1400);
+    }
+    try {
+      const s = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+      if (s.lernNotiz) lernNotiz.value = s.lernNotiz;
+      if (s.projektNotiz) projektNotiz.value = s.projektNotiz;
+    } catch (_) {}
+    lernNotiz.addEventListener("input", saveState);
+    projektNotiz.addEventListener("input", saveState);
+
+    document.getElementById("btnExport").addEventListener("click", () => {
+      const csv = `"Bereich","Inhalt"\n"Lernnotizen","${lernNotiz.value.replace(/"/g,'""')}"\n"Projekt","${projektNotiz.value.replace(/"/g,'""')}"`;
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+      a.download = "lernkompass-notizen.csv";
+      a.click();
+    });
+
+    initApp();
+  </script>
+</body>
+</html>
